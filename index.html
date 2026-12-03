@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamPrep AI</title><link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script></head><body>
+<header><h1>📚 ExamPrep AI</h1><button id="cfgBtn">⚙ Settings</button></header>
+<main>
+<aside class="card"><h3>1. Source</h3>
+<input type="file" id="pdf" accept="application/pdf"><p id="status" class="muted">No PDF loaded</p>
+<label>Pages from <input type="number" id="from" min="1" value="1"> to <input type="number" id="to" min="1" value="1"></label>
+<label>Topic focus (optional)<input id="topic" placeholder="e.g. Vijayanagara Empire"></label>
+<label>Exam<select id="exam"><option>UPSC Civil Services Prelims</option><option>UPSC Civil Services Mains</option><option>SSC CGL / CHSL</option><option>Bank (IBPS / SBI)</option><option>RRB NTPC / Group D</option><option selected>APPSC Group 1</option><option>APPSC Group 2</option><option>APPSC Endowment Officer</option><option>Other APPSC exam</option></select></label>
+<label>Language<select id="lang"><option>English</option><option>Telugu</option><option>Hindi</option><option>English + Telugu</option></select></label>
+</aside>
+<section class="card"><nav id="tabs"><button data-t="notes" class="on">📝 Notes</button><button data-t="ppt">📽 PPT</button><button data-t="mind">🧠 Mind map</button><button data-t="examT">⏱ Exam</button><button data-t="video">🎬 Video</button><button data-t="imgs">🖼 Images</button></nav>
+<div id="notes" class="tab"><button id="gNotes">Generate notes</button> <span id="nDl" hidden><button id="nMd">⬇ .md</button><button id="nDoc">⬇ .doc</button><button onclick="print()">🖨 PDF</button></span><div id="notesOut" class="out"></div></div>
+<div id="ppt" class="tab" hidden><label class="inl">Slides <input type="number" id="ns" value="10" min="3" max="30"></label><button id="gPpt">Generate slides</button> <button id="dPpt" hidden>⬇ .pptx</button><div id="pptOut" class="out"></div></div>
+<div id="mind" class="tab" hidden><button id="gMind">Generate mind map</button> <span id="mDl" hidden><button id="mSvg">⬇ SVG</button><button id="mPng">⬇ PNG</button></span><div id="mindOut" class="out scroll"></div></div>
+<div id="examT" class="tab" hidden><div class="row"><label>Questions<input type="number" id="nq" value="20" min="5" max="100"></label><label>Difficulty<select id="diff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Mixed</option></select></label><label>Time (min)<input type="number" id="mins" value="20" min="1"></label><label class="inl"><input type="checkbox" id="neg"> −0.25 negative marking</label></div><button id="gExam">Generate &amp; start exam</button> <button id="hist">📊 History</button><div id="examOut" class="out"></div></div>
+<div id="video" class="tab" hidden><label class="inl">Slides <input type="number" id="nv" value="8" min="3" max="20"></label><button id="gVid">▶ Generate &amp; play</button> <button id="sVid">■ Stop</button><div id="stage" class="out stage"></div></div>
+<div id="imgs" class="tab" hidden><button id="gImg">Generate topic images</button><div id="imgOut" class="out grid"></div></div>
+</section></main>
+<dialog id="cfg"><h3>Settings</h3><label>AI provider<select id="prov"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option></select></label>
+<label>Model<input id="model"></label><label>API key (stored only in this browser)<input id="key" type="password"></label>
+<label>Image source<select id="imgmode"><option value="ai">AI-generated (Pollinations, free)</option><option value="web">Real images (Wikimedia Commons)</option><option value="none">No images</option></select></label>
+<button id="save">Save</button> <button onclick="cfg.close()">Cancel</button></dialog>
+<script src="app.js"></script></body></html>
